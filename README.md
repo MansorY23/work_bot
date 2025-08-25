@@ -30,3 +30,14 @@
 
 ### Администратор:
 1. Выкладывает вакансии
+2. Отвечает на жалобы
+
+
+### UML Диаграмма
+![bot_uml.png](bot_uml.png)
+
+### ERD Диаграмма
+![erd.png](erd.png)
+
+### Архитектура
+![work_bot.drawio.png](work_bot.drawio.png)
