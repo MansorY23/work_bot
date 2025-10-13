@@ -47,7 +47,7 @@ class RedisConfig:
 @dataclass
 class BotConfig:
     token: str = os.environ.get('BOT_TOKEN')
-    admin_ids: str = os.environ.get('ADMIN_IDS')
+    admin_ids: str = os.environ.get('ADMIN_IDS', 1337)
     seller_ids: str = os.environ.get('SELLER_IDS')
 
     def admins_ids_to_list(self) -> list[int]:

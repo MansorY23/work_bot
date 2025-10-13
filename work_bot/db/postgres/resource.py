@@ -2,8 +2,8 @@ import typing
 from sqlalchemy.ext.asyncio import (create_async_engine, async_sessionmaker,
                                     AsyncSession, AsyncEngine)
 
-from flower_bot.utils.config import DBConfig
-from flower_bot.utils import logger
+from work_bot.utils.config import DBConfig
+from work_bot.utils import logger
 
 
 async def create_sa_engine(settings: DBConfig) -> AsyncEngine:

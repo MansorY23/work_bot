@@ -7,8 +7,9 @@ from aiogram.fsm.storage.memory import MemoryStorage
 from aiogram.fsm.storage.redis import Redis, RedisStorage
 
 from work_bot.db import create_pool
-from work_bot.handlers import admin_panel, commands
-from work_bot.keyboards import set_main_menu
+from work_bot.handlers import commands
+from work_bot.handlers.user import worker_handlers
+#from work_bot.keyboards import set_main_menu
 from work_bot.middlewares import DBSessionMiddleware
 from work_bot.utils import BotConfig, DBConfig, RedisConfig, logger
 
@@ -31,13 +32,12 @@ async def main():
         storage = MemoryStorage()
         
     dp: Dispatcher = Dispatcher(storage=storage)
-    dp.include_routers(commands.router, admin_panel.router)
+    dp.include_routers(worker_handlers.router)
 
     dp.update.middleware(DBSessionMiddleware(session_pool=create_pool(db_config)))
     dp.workflow_data.update({'admin_ids': bot_config.admins_ids_to_list()})
+    #await set_main_menu(bot=bot)
 
-    print(bot_config.seller_ids_to_list())
-    await set_main_menu(bot=bot)
     # Пропускаем накопившиеся апдейты и запускаем polling
     await bot.delete_webhook(drop_pending_updates=True)
     await dp.start_polling(bot)
